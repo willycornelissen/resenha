@@ -1,6 +1,6 @@
 # Agente de Resenhas (AaaS Literário)
 
-Aplicação Single Page Application (SPA) para resenhas críticas literárias automatizadas com agentes de inteligência artificial, projetada para rodar de forma 100% estática e sem servidor no **Firebase Hosting** (`https://resenha-aaas.web.app`).
+Aplicação Single Page Application (SPA) para resenhas críticas literárias automatizadas com agentes de inteligência artificial, projetada para rodar de forma 100% estática e sem servidor no **Firebase Hosting** (`https://gerador-resenha.web.app`).
 
 Construída sob a governança agêntica do **ECC (*Everything Claude Code*)**.
 
@@ -42,7 +42,7 @@ flowchart LR
 * **Agente de IA**: Google Gemini API via streaming SSE direto no cliente com *automatic model fallback*.
 * **Catálogo de Livros**: Open Library Search API + Google Books API.
 * **Testes & Tipagem**: Vitest, React Testing Library, TypeScript Strict.
-* **Hospedagem & CI/CD**: Firebase Hosting (`resenha-aaas`) + GitHub Actions.
+* **Hospedagem & CI/CD**: Firebase Hosting (`gerador-resenha`) + GitHub Actions.
 
 ---
 

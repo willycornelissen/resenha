@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "resenha-aaas",
+    "site": "gerador-resenha",
     "public": "dist",
     "ignore": [
       "firebase.json",
