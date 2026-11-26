@@ -70,9 +70,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 Google Gemini API Key
               </label>
               <a
-                href="https://aistudio.google.com/app/apikey"
+                href="https://aistudio.google.com/api-keys"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-[11px] text-brand-400 hover:underline"
               >
                 Obter chave gratuita

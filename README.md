@@ -81,7 +81,7 @@ npm run deploy
 
 ## ⚙️ Configuração da Chave da IA (Gemini)
 
-1. Obtenha gratuitamente em [Google AI Studio](https://aistudio.google.com/app/apikey).
+1. Obtenha gratuitamente em [Google AI Studio](https://aistudio.google.com/api-keys).
 2. Na aplicação, clique no botão **Chave Gemini** no topo da página e cole a chave (ela fica salva exclusivamente no `localStorage` do seu navegador).
 3. Alternativamente, configure no arquivo `.env` local:
    ```env

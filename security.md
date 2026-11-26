@@ -47,7 +47,7 @@ import.meta.env.VITE_GEMINI_API_KEY
 ## 4. Estratégias para Publicação na Web
 
 ### Cenário A: Publicação Estática com BYOK (Recomendado)
-* **Como opera:** O site é hospedado em provedor estático (Firebase Hosting em `https://gerador-resenha.web.app`, com cabeçalhos de segurança e CSP definidos em [`firebase.json`](firebase.json)). Cada usuário insere sua própria chave gratuita obtida no [Google AI Studio](https://aistudio.google.com/app/apikey).
+* **Como opera:** O site é hospedado em provedor estático (Firebase Hosting em `https://gerador-resenha.web.app`, com cabeçalhos de segurança e CSP definidos em [`firebase.json`](firebase.json)). Cada usuário insere sua própria chave gratuita obtida no [Google AI Studio](https://aistudio.google.com/api-keys).
 * **Vantagens:** Custo zero de infraestrutura, risco zero de vazamento de credenciais pessoais e sem responsabilidade pelo consumo de cota de terceiros.
 * **Deploy pronto:** O repositório já conta com a configuração do Firebase Hosting ([`firebase.json`](firebase.json), [`.firebaserc`](.firebaserc)) e o workflow do GitHub Actions em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
@@ -63,6 +63,6 @@ Se o objetivo for disponibilizar o serviço onde o visitante não precise inseri
 
 ## 5. Boas Práticas para Usuários da Aplicação
 
-1. **Obtenção de Chave:** Obtenha uma chave de desenvolvimento gratuita diretamente no [Google AI Studio](https://aistudio.google.com/app/apikey).
+1. **Obtenção de Chave:** Obtenha uma chave de desenvolvimento gratuita diretamente no [Google AI Studio](https://aistudio.google.com/api-keys).
 2. **Restrições de Chave:** No Google Cloud Console, configure restrições de IP/referenciador HTTP ou limites diários de requisição.
 3. **Limpeza de Dados:** Para remover sua chave da aplicação a qualquer momento, abra o modal de configurações ("Chave Gemini") e selecione a opção de exclusão do `localStorage`.
