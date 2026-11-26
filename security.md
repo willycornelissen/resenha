@@ -47,9 +47,9 @@ import.meta.env.VITE_GEMINI_API_KEY
 ## 4. Estratégias para Publicação na Web
 
 ### Cenário A: Publicação Estática com BYOK (Recomendado)
-* **Como opera:** O site é hospedado em provedores estáticos gratuitos (GitHub Pages, Vercel, Netlify, Cloudflare Pages). Cada usuário insere sua própria chave gratuita obtida no [Google AI Studio](https://aistudio.google.com/app/apikey).
+* **Como opera:** O site é hospedado em provedor estático (Firebase Hosting em `https://resenha-aaas.web.app`, com cabeçalhos de segurança e CSP definidos em [`firebase.json`](firebase.json)). Cada usuário insere sua própria chave gratuita obtida no [Google AI Studio](https://aistudio.google.com/app/apikey).
 * **Vantagens:** Custo zero de infraestrutura, risco zero de vazamento de credenciais pessoais e sem responsabilidade pelo consumo de cota de terceiros.
-* **Deploy pronto:** O repositório já conta com o workflow do GitHub Actions em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+* **Deploy pronto:** O repositório já conta com a configuração do Firebase Hosting ([`firebase.json`](firebase.json), [`.firebaserc`](.firebaserc)) e o workflow do GitHub Actions em [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
 ### Cenário B: Fornecer a IA sem pedir chave ao usuário (Exige Backend)
 Se o objetivo for disponibilizar o serviço onde o visitante não precise inserir chave alguma:

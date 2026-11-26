@@ -1,5 +1,12 @@
-import { describe, it, expect } from 'vitest'
-import { buildReviewPrompt, parseReviewSections } from '../services/reviewAgent'
+import { describe, it, expect, vi, afterEach } from 'vitest'
+import {
+  CANDIDATE_MODELS,
+  DEFAULT_MODEL,
+  buildReviewPrompt,
+  generateReviewStream,
+  parseReviewSections,
+  saveStoredApiKey,
+} from '../services/reviewAgent'
 import { Book } from '../types'
 
 describe('reviewAgent service', () => {
@@ -83,5 +90,67 @@ Provoca no leitor o dever ético de manter a vigilância moral e a empatia ativa
     expect(sections[2].title).toBe('3. O livro é verdadeiro, no todo ou em parte?')
     expect(sections[3].title).toBe('4. O que se segue disso? (E daí?)')
     expect(sections[3].content).toContain('dever ético de manter a vigilância')
+  })
+
+  describe('cadeia de fallback dos modelos Gemini', () => {
+    afterEach(() => {
+      saveStoredApiKey('')
+      vi.restoreAllMocks()
+    })
+
+    it('prioriza os novos modelos Gemini 4 com fallback para Gemini 3.8 e 3.5', () => {
+      expect(DEFAULT_MODEL).toBe('gemini-4-hydrogen')
+      expect(CANDIDATE_MODELS).toEqual([
+        'gemini-4-hydrogen',
+        'gemini-4-neon',
+        'gemini-4-argon',
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+      ])
+    })
+
+    it('faz fallback para o próximo modelo da cadeia quando o anterior retorna erro HTTP', async () => {
+      saveStoredApiKey('test-api-key')
+
+      const encoder = new TextEncoder()
+      const ssePayload = 'data: {"candidates":[{"content":{"parts":[{"text":"Resenha gerada"}]}}]}\n\n'
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(ssePayload))
+          controller.close()
+        },
+      })
+
+      const fetchMock = vi
+        .spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce(new Response('Model unavailable', { status: 503 }))
+        .mockResolvedValueOnce(new Response(stream, { status: 200 }))
+
+      const chunks: string[] = []
+      let completedText = ''
+      let completedModel = ''
+      let receivedError: Error | null = null
+
+      await generateReviewStream(
+        mockBook,
+        'analitico',
+        (chunk) => chunks.push(chunk),
+        (fullText, modelUsed) => {
+          completedText = fullText
+          completedModel = modelUsed
+        },
+        (err) => {
+          receivedError = err
+        }
+      )
+
+      expect(receivedError).toBeNull()
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+      expect(fetchMock.mock.calls[0][0]).toContain('/models/gemini-4-hydrogen:streamGenerateContent')
+      expect(fetchMock.mock.calls[1][0]).toContain('/models/gemini-4-neon:streamGenerateContent')
+      expect(chunks).toEqual(['Resenha gerada'])
+      expect(completedText).toBe('Resenha gerada')
+      expect(completedModel).toBe('gemini-4-neon')
+    })
   })
 })

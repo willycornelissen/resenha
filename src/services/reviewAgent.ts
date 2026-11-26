@@ -2,13 +2,13 @@ import { Book, ReviewSection } from '../types'
 
 const GEMINI_API_KEY_STORAGE = 'gemini_api_key'
 export const CANDIDATE_MODELS = [
-  'gemini-3.5-flash-lite',
-  'gemini-3-flash-preview',
-  'gemini-3.1-flash-lite-preview',
+  'gemini-4-hydrogen',
+  'gemini-4-neon',
+  'gemini-4-argon',
   'gemini-3.8-flash',
-  'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
 ]
-export const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
+export const DEFAULT_MODEL = CANDIDATE_MODELS[0]
 
 export function getStoredApiKey(): string {
   try {

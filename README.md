@@ -1,6 +1,6 @@
 # Agente de Resenhas (AaaS Literário)
 
-Aplicação Single Page Application (SPA) para resenhas críticas literárias automatizadas com agentes de inteligência artificial, projetada para rodar de forma 100% estática e sem servidor no **GitHub Pages**.
+Aplicação Single Page Application (SPA) para resenhas críticas literárias automatizadas com agentes de inteligência artificial, projetada para rodar de forma 100% estática e sem servidor no **Firebase Hosting** (`https://resenha-aaas.web.app`).
 
 Construída sob a governança agêntica do **ECC (*Everything Claude Code*)**.
 
@@ -12,7 +12,7 @@ O sistema atua como um gerador de referência analítica sob demanda para escrit
 
 ```mermaid
 flowchart LR
-    User["👤 Usuário"] --> UI["💻 Web SPA (GitHub Pages)"]
+    User["👤 Usuário"] --> UI["💻 Web SPA (Firebase Hosting)"]
     UI -->|1. Busca ágil de livro| Catalog["📚 Open Library & Google Books"]
     Catalog -->|2. Metadados factuais + capa| UI
     UI -->|3. Prompt estruturado com grounding| GeminiAgent["🤖 Agente Crítico (Gemini)"]
@@ -32,7 +32,7 @@ flowchart LR
 4. **Streaming em Tempo Real**: Visualização imediata conforme a resenha é redigida pelo agente de IA.
 5. **Cópia em 1-Clique**: Botão para transferir a resenha formatada diretamente para sua área de transferência para enriquecer seus artigos e publicações.
 6. **Zero Dependência de Banco de Dados**: Aplicação puramente cliente, rápida, privada e sem custos de infraestrutura ou armazenamento.
-7. **Deploy Automático no GitHub Pages**: Workflow de CI/CD nativo via GitHub Actions ([`.github/workflows/deploy.yml`](file:///home/willycornelissen/Desktop/Dablio/review/.github/workflows/deploy.yml)).
+7. **Deploy Automático no Firebase Hosting**: Workflow de CI/CD via GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 * **Agente de IA**: Google Gemini API via streaming SSE direto no cliente com *automatic model fallback*.
 * **Catálogo de Livros**: Open Library Search API + Google Books API.
 * **Testes & Tipagem**: Vitest, React Testing Library, TypeScript Strict.
-* **Hospedagem & CI/CD**: GitHub Pages + GitHub Actions.
+* **Hospedagem & CI/CD**: Firebase Hosting (`resenha-aaas`) + GitHub Actions.
 
 ---
 
@@ -64,11 +64,18 @@ npm run dev
 ```
 Acesse `http://localhost:5173` no navegador.
 
-### 4. Compilar para Produção (GitHub Pages)
+### 4. Compilar e Publicar no Firebase Hosting
 ```bash
 npm run build
 ```
 Os artefatos estáticos prontos para deploy são gerados no diretório `dist/`.
+
+Para publicar manualmente via Firebase CLI (usando [`firebase.json`](firebase.json) e [`.firebaserc`](.firebaserc)):
+```bash
+npm run deploy
+```
+
+> Para deploy automático na branch `main` via GitHub Actions, configure o secret `FIREBASE_SERVICE_ACCOUNT_RESENHA_AAAS` nas configurações do repositório no GitHub (ou execute `firebase init hosting:github`).
 
 ---
 

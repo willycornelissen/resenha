@@ -23,7 +23,7 @@ export const App: React.FC = () => {
   const [sections, setSections] = useState<ReviewSection[]>([])
   const [isStreaming, setIsStreaming] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [activeModel, setActiveModel] = useState<string>('Gemini 3.5 Flash Lite')
+  const [activeModel, setActiveModel] = useState<string>('Gemini 4 Hydrogen')
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
@@ -173,7 +173,7 @@ export const App: React.FC = () => {
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>Agente de Resenhas • Pronto para GitHub Pages</span>
+          <span>Agente de Resenhas • Hospedado no Firebase Hosting</span>
           <span>Desenvolvido sob a esteira ECC</span>
         </div>
       </footer>

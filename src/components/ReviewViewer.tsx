@@ -46,7 +46,7 @@ export const ReviewViewer: React.FC<ReviewViewerProps> = ({
   isStreaming,
   bookTitle,
   bookAuthor,
-  modelUsed = 'Gemini 3.5 Flash Lite',
+  modelUsed = 'Gemini 4 Hydrogen',
   isAdlerMode = false,
 }) => {
   const [copied, setCopied] = useState(false)
